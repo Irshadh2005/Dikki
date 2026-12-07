@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" width="600" height="750">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1b2d48"/>
+      <stop offset="55%" stop-color="#3a4c6e"/>
+      <stop offset="100%" stop-color="#d48948"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="75%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#ffe082" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#ffe082" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="750" fill="url(#bg)"/>
+  <rect width="600" height="750" fill="url(#glow)"/>
+  <!-- Golden bokeh lights -->
+  <g fill="#ffe8a3" opacity="0.28">
+    <circle cx="90" cy="130" r="28"/>
+    <circle cx="510" cy="170" r="42"/>
+    <circle cx="140" cy="260" r="18"/>
+    <circle cx="470" cy="310" r="24"/>
+  </g>
+  <!-- Stylized portrait silhouette of Dhinesh smiling -->
+  <g transform="translate(150, 185)">
+    <!-- Shoulders & denim jacket -->
+    <path d="M20 430 Q60 315 150 310 Q240 315 280 430 L295 565 L5 565 Z" fill="#182840"/>
+    <path d="M105 312 L150 375 L195 312" fill="#e5e7eb"/>
+    <path d="M98 312 L130 390 L150 375 Z" fill="#253d61"/>
+    <path d="M202 312 L170 390 L150 375 Z" fill="#253d61"/>
+    <!-- Neck & Head -->
+    <rect x="122" y="255" width="56" height="68" rx="18" fill="#8d5a3b"/>
+    <ellipse cx="150" cy="185" rx="74" ry="88" fill="#9c6644"/>
+    <!-- Hair -->
+    <path d="M74 168 Q75 88 152 84 Q228 88 226 170 Q212 128 150 130 Q92 132 74 168 Z" fill="#141821"/>
+    <!-- Sunglasses propped/stylish vibe & smile -->
+    <path d="M104 176 L142 176 L138 202 Q122 208 106 198 Z" fill="#111827" stroke="#f6c85f" stroke-width="2.5"/>
+    <path d="M158 176 L196 176 L194 198 Q178 208 162 202 Z" fill="#111827" stroke="#f6c85f" stroke-width="2.5"/>
+    <line x1="142" y1="180" x2="158" y2="180" stroke="#f6c85f" stroke-width="2.5"/>
+    <!-- Confident smile -->
+    <path d="M124 226 Q150 246 176 226" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <!-- Film border light leak -->
+  <rect x="0" y="0" width="22" height="750" fill="#f59e0b" opacity="0.18"/>
+</svg>
+

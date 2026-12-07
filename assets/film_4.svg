@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" width="480" height="600">
+  <defs>
+    <linearGradient id="turfSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#07101f"/>
+      <stop offset="70%" stop-color="#132945"/>
+      <stop offset="100%" stop-color="#14532d"/>
+    </linearGradient>
+    <radialGradient id="flood" cx="50%" cy="18%" r="55%">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="480" height="600" fill="url(#turfSky)"/>
+  <circle cx="240" cy="110" r="250" fill="url(#flood)"/>
+  <!-- Floodlight tower -->
+  <rect x="200" y="38" width="80" height="26" rx="4" fill="#f8fafc"/>
+  <rect x="235" y="64" width="10" height="190" fill="#1e293b"/>
+  <!-- Turf pitch -->
+  <rect x="0" y="420" width="480" height="180" fill="#166534"/>
+  <polygon points="180,420 300,420 340,600 140,600" fill="#a16207" opacity="0.45"/>
+  <!-- Stumps -->
+  <g stroke="#facc15" stroke-width="4">
+    <line x1="226" y1="365" x2="226" y2="425"/>
+    <line x1="240" y1="365" x2="240" y2="425"/>
+    <line x1="254" y1="365" x2="254" y2="425"/>
+  </g>
+  <!-- Batsman silhouette swinging -->
+  <g transform="translate(155, 250)" fill="#090e17">
+    <circle cx="55" cy="22" r="19"/>
+    <path d="M35 46 Q55 38 75 46 L82 128 L28 128 Z"/>
+    <path d="M34 128 L24 190 L44 190 L52 128 Z"/>
+    <path d="M60 128 L72 190 L92 190 L80 128 Z"/>
+    <!-- Cricket bat -->
+    <rect x="85" y="45" width="13" height="95" rx="3" transform="rotate(28 85 45)" fill="#f6c85f"/>
+  </g>
+  <!-- Flying ball -->
+  <circle cx="345" cy="210" r="9" fill="#ef4444"/>
+</svg>
+

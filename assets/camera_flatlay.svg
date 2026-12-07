@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560">
+  <defs>
+    <linearGradient id="wood" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2c1e16"/>
+      <stop offset="50%" stop-color="#3b281d"/>
+      <stop offset="100%" stop-color="#211610"/>
+    </linearGradient>
+    <radialGradient id="warmLight" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#f6c85f" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="560" fill="url(#wood)"/>
+  <!-- Wood grain lines -->
+  <g stroke="#1b110b" stroke-width="2" opacity="0.45">
+    <line x1="0" y1="85" x2="800" y2="80"/>
+    <line x1="0" y1="190" x2="800" y2="195"/>
+    <line x1="0" y1="310" x2="800" y2="305"/>
+    <line x1="0" y1="440" x2="800" y2="445"/>
+  </g>
+  <rect width="800" height="560" fill="url(#warmLight)"/>
+
+  <!-- Vintage 35mm Camera (Center-Left) -->
+  <g transform="translate(130, 145) rotate(-8)">
+    <rect x="0" y="30" width="270" height="165" rx="14" fill="#171920" stroke="#4b5563" stroke-width="3"/>
+    <rect x="0" y="30" width="270" height="44" rx="10" fill="#cfd6df"/>
+    <rect x="18" y="14" width="52" height="18" rx="4" fill="#a8b2bf"/>
+    <circle cx="235" cy="18" r="10" fill="#d9483b"/>
+    <rect x="92" y="10" width="76" height="24" rx="5" fill="#d8dee8"/>
+    <!-- Lens -->
+    <circle cx="135" cy="122" r="62" fill="#101217" stroke="#b8c2ce" stroke-width="7"/>
+    <circle cx="135" cy="122" r="46" fill="#1b2638" stroke="#f6c85f" stroke-width="2.5"/>
+    <circle cx="135" cy="122" r="30" fill="#0d131d"/>
+    <circle cx="122" cy="108" r="9" fill="#ffffff" opacity="0.28"/>
+    <circle cx="152" cy="134" r="4" fill="#7dd3fc" opacity="0.35"/>
+    <!-- Viewfinder -->
+    <rect x="200" y="42" width="38" height="22" rx="4" fill="#1f2937"/>
+  </g>
+
+  <!-- Two Chai / Coffee Cups (Top Right) -->
+  <g transform="translate(530, 95)">
+    <circle cx="55" cy="55" r="52" fill="#e6dccf"/>
+    <circle cx="55" cy="55" r="42" fill="#6b3e26"/>
+    <circle cx="55" cy="55" r="36" fill="#8b5434"/>
+    <path d="M104 45 Q122 45 122 55 Q122 65 104 65" fill="none" stroke="#e6dccf" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(615, 225)">
+    <circle cx="48" cy="48" r="46" fill="#e6dccf"/>
+    <circle cx="48" cy="48" r="37" fill="#6b3e26"/>
+    <circle cx="48" cy="48" r="31" fill="#9a5e3a"/>
+    <path d="M92 38 Q108 38 108 48 Q108 58 92 58" fill="none" stroke="#e6dccf" stroke-width="7" stroke-linecap="round"/>
+  </g>
+
+  <!-- Aviator Sunglasses (Bottom Center) -->
+  <g transform="translate(275, 360) rotate(11)">
+    <path d="M15 20 Q55 12 95 22 Q98 68 55 72 Q12 68 15 20 Z" fill="#131922" stroke="#f6c85f" stroke-width="4"/>
+    <path d="M125 22 Q165 12 205 20 Q208 68 165 72 Q122 68 125 22 Z" fill="#131922" stroke="#f6c85f" stroke-width="4"/>
+    <line x1="95" y1="22" x2="125" y2="22" stroke="#f6c85f" stroke-width="4"/>
+    <line x1="88" y1="12" x2="132" y2="12" stroke="#f6c85f" stroke-width="3"/>
+  </g>
+
+  <!-- 35mm Film Roll (Bottom Left) -->
+  <g transform="translate(85, 385) rotate(-18)">
+    <rect x="0" y="0" width="58" height="82" rx="6" fill="#111827" stroke="#f6c85f" stroke-width="2.5"/>
+    <rect x="0" y="22" width="58" height="36" fill="#d9483b"/>
+    <rect x="14" y="-12" width="30" height="14" rx="2" fill="#9ca3af"/>
+    <path d="M58 18 L108 18 L108 65 L58 65" fill="#4b3621" opacity="0.85"/>
+  </g>
+
+  <!-- Classic Wristwatch (Middle Right) -->
+  <g transform="translate(475, 355) rotate(-25)">
+    <rect x="18" y="-36" width="32" height="140" rx="6" fill="#5c3a21"/>
+    <circle cx="34" cy="34" r="28" fill="#d1d5db" stroke="#374151" stroke-width="3"/>
+    <circle cx="34" cy="34" r="22" fill="#111827"/>
+    <line x1="34" y1="34" x2="34" y2="18" stroke="#f6c85f" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="34" y1="34" x2="46" y2="39" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>
+

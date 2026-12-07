@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" width="600" height="750">
+  <defs>
+    <linearGradient id="dawn" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#111e33"/>
+      <stop offset="48%" stop-color="#2e4a6d"/>
+      <stop offset="80%" stop-color="#e07a3f"/>
+      <stop offset="100%" stop-color="#f6c85f"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="750" fill="url(#dawn)"/>
+  <!-- Sun disc -->
+  <circle cx="300" cy="445" r="78" fill="#ffe599" opacity="0.88"/>
+  <!-- Mountain silhouettes -->
+  <path d="M0 470 L150 360 L290 455 L445 340 L600 465 L600 750 L0 750 Z" fill="#1b2b44" opacity="0.72"/>
+  <!-- Road / scenic trail -->
+  <path d="M210 750 L285 495 L315 495 L390 750 Z" fill="#162133"/>
+  <line x1="300" y1="510" x2="300" y2="750" stroke="#f6c85f" stroke-width="4" stroke-dasharray="18 14"/>
+  <!-- Three brothers walking arm-in-arm -->
+  <g fill="#0c121c">
+    <!-- Left brother -->
+    <circle cx="205" cy="395" r="22"/>
+    <path d="M175 424 Q205 416 234 426 L242 545 L170 545 Z"/>
+    <path d="M180 545 L168 640 L190 640 L204 545 Z"/>
+    <path d="M214 545 L220 640 L240 640 L236 545 Z"/>
+    <!-- Center brother (Dhinesh) -->
+    <circle cx="300" cy="382" r="24"/>
+    <path d="M266 414 Q300 404 334 414 L344 542 L256 542 Z"/>
+    <!-- Arms over shoulders -->
+    <path d="M266 426 L218 430" stroke="#0c121c" stroke-width="18" stroke-linecap="round"/>
+    <path d="M334 426 L382 430" stroke="#0c121c" stroke-width="18" stroke-linecap="round"/>
+    <path d="M268 542 L262 648 L286 648 L294 542 Z"/>
+    <path d="M306 542 L316 648 L340 648 L334 542 Z"/>
+    <!-- Right brother -->
+    <circle cx="395" cy="396" r="22"/>
+    <path d="M366 426 Q395 416 425 424 L430 545 L358 545 Z"/>
+    <path d="M364 545 L360 640 L382 640 L390 545 Z"/>
+    <path d="M402 545 L412 640 L434 640 L424 545 Z"/>
+  </g>
+</svg>
+

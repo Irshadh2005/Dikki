@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>A Little Secret Just For You ⚡ | Dhinesh</title>
+  <meta name="description"
+    content="A special aesthetic brotherhood scrapbook website filled with unforgettable memories, inside jokes, and birthday wishes for Dhinesh.">
+
+  <!-- Google Fonts for Aesthetic Scrapbook Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Dancing+Script:wght@600;700&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,400;1,600&family=Sacramento&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Floating Ambient Particles (Stars, Sparks & Vibes) -->
+  <div class="particles-bg" id="particlesBg" aria-hidden="true"></div>
+
+  <!-- Audio Player Floating Bar (Starts on user interaction or code unlock) -->
+  <div class="audio-control-bar" id="audioControlBar">
+    <button class="audio-btn" id="audioToggleBtn" title="Play / Pause chill background melody"
+      aria-label="Toggle music">
+      <span class="music-icon" id="musicIcon">🎵</span>
+      <span class="music-text" id="musicText">BGM: Chill Lo-Fi</span>
+    </button>
+    <button class="lock-back-btn" id="lockBackBtn" title="Lock back to Secret Code screen" aria-label="Lock screen">
+      🔒 Lock
+    </button>
+  </div>
+
+  <!-- =========================================================
+       SCREEN 1: THE SECRET CODE KEYPAD (Code: 33)
+       ========================================================= -->
+  <section class="screen-view active-screen" id="secretCodeScreen">
+    <div class="lock-wrapper">
+
+      <!-- Left: Aesthetic Polaroid Collage -->
+      <div class="lock-polaroid-container">
+        <div class="lock-polaroid">
+          <div class="washi-tape tape-top"></div>
+          <div class="photo-wrapper">
+            <img src="assets/lock_cover.jpg" alt="Day one brotherhood fist bump" class="polaroid-img"
+              id="lockScreenImg">
+            <div class="corner-sticker-left" title="Shades decor">🕶️</div>
+            <div class="corner-sticker-right" title="Spark decor">⚡</div>
+          </div>
+          <div class="polaroid-caption">
+            <span class="caption-handwritten">day one brotherhood... ⚡</span>
+            <div class="stamp-icon">BRO CODE 2026</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Secret Code Keypad -->
+      <div class="lock-keypad-container">
+        <div class="lock-header">
+          <span class="lock-badge">BROTHERHOOD ACCESS 🎁</span>
+          <h1 class="lock-title">Enter the <span class="highlight-text">SECRET CODE</span></h1>
+          <p class="lock-subtext">Two little digits unlock the vault for Dhinesh 🤫</p>
+        </div>
+
+        <!-- Two Digit Display Boxes -->
+        <div class="code-display" id="codeDisplay">
+          <div class="code-box" id="box1" data-index="0"></div>
+          <div class="code-box" id="box2" data-index="1"></div>
+        </div>
+
+        <!-- Status / Hint Message -->
+        <div class="code-feedback" id="codeFeedback">Enter code using the gift boxes below</div>
+
+        <!-- 3x3 Keypad with Gift Box Buttons 1 to 9 -->
+        <div class="gift-keypad" id="giftKeypad">
+          <!-- Button 1 -->
+          <button type="button" class="gift-btn" data-digit="1" aria-label="Digit 1">
+            <div class="gift-box-visual">
+              <div class="gift-bow">
+                <span class="bow-loop left"></span>
+                <span class="bow-knot"></span>
+                <span class="bow-loop right"></span>
+              </div>
+              <div class="gift-ribbon-vertical"></div>
+              <div class="gift-digit">1</div>
+            </div>
+          </button>
+
+          <!-- Button 2 -->
+          <button type="button" class="gift-btn" data-digit="2" aria-label="Digit 2">
+            <div class="gift-box-visual">
+              <div class="gift-bow">
+                <span class="bow-loop left"></span>
+                <span class="bow-knot"></span>
+                <span class="bow-loop right"></span>
+              </div>
+              <div class="gift-ribbon-vertical"></div>
+              <div class="gift-digit">2</div>
+            </div>
+          </button>
+
+          <!-- Button 3 -->
+          <button type="button" class="gift-btn" data-digit="3" aria-label="Digit 3">
+            <div class="gift-box-visual">
+              <div class="gift-bow">
+                <span class="bow-loop left"></span>
+                <span class="bow-knot"></span>
+                <span class="bow-loop right"></span>
+              </div>
+              <div class="gift-ribbon-vertical"></div>
+              <div class="gift-digit">3</div>
+            </div>
+          </button>
+
+          <!-- Button 4 -->
+          <button type="button" class="gift-btn" data-digit="4" aria-label="Digit 4">
+            <div class="gift-box-visual">
+              <div class="gift-bow">
+                <span class="bow-loop left"></span>
+                <span class="bow-knot"></span>
+                <span class="bow-loop right"></span>
+              </div>
+              <div class="gift-ribbon-vertical"></div>
+              <div class="gift-digit">4</div>
+            </div>
+          </button>
+
+          <!-- Button 5 -->
+          <button type="button" class="gift-btn" data-digit="5" aria-label="Digit 5">
+            <div class="gift-box-visual">
+              <div class="gift-bow">
+                <span class="bow-loop left"></span>
+                <span class="bow-knot"></span>
+                <span class="bow-loop right"></span>
+              </div>
+              <div class="gift-ribbon-vertical"></div>
+              <div class="gift-digit">5</div>
+            </div>
+          </button>
+
+          <!-- Button 6 -->
+          <button type="button" class="gift-btn" data-digit="6" aria-label="Digit 6">
+            <div class="gift-box-visual">
+              <div class="gift-bow">
+                <span class="bow-loop left"></span>
+                <span class="bow-knot"></span>
+                <span class="bow-loop right"></span>
+              </div>
+              <div class="gift-ribbon-vertical"></div>
+              <div class="gift-digit">6</div>
+            </div>
+          </button>
+
+          <!-- Button 7 -->
+          <button type="button" class="gift-btn" data-digit="7" aria-label="Digit 7">
+            <div class="gift-box-visual">
+              <div class="gift-bow">
+                <span class="bow-loop left"></span>
+                <span class="bow-knot"></span>
+                <span class="bow-loop right"></span>
+              </div>
+              <div class="gift-ribbon-vertical"></div>
+              <div class="gift-digit">7</div>
+            </div>
+          </button>
+
+          <!-- Button 8 -->
+          <button type="button" class="gift-btn" data-digit="8" aria-label="Digit 8">
+            <div class="gift-box-visual">
+              <div class="gift-bow">
+                <span class="bow-loop left"></span>
+                <span class="bow-knot"></span>
+                <span class="bow-loop right"></span>
+              </div>
+              <div class="gift-ribbon-vertical"></div>
+              <div class="gift-digit">8</div>
+            </div>
+          </button>
+
+          <!-- Button 9 -->
+          <button type="button" class="gift-btn" data-digit="9" aria-label="Digit 9">
+            <div class="gift-box-visual">
+              <div class="gift-bow">
+                <span class="bow-loop left"></span>
+                <span class="bow-knot"></span>
+                <span class="bow-loop right"></span>
+              </div>
+              <div class="gift-ribbon-vertical"></div>
+              <div class="gift-digit">9</div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Keypad Action Row (Clear & Quick Hint) -->
+        <div class="keypad-actions">
+          <button type="button" class="keypad-action-btn clear-btn" id="clearBtn">
+            ⌫ Clear
+          </button>
+          <button type="button" class="keypad-action-btn hint-btn" id="hintBtn" title="Get a hint">
+            💡 Need a hint?
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SCREEN 2: CONTINUOUS SCROLLING SCRAPBOOK WEBSITE
+       ========================================================= -->
+  <main class="screen-view hidden-screen" id="scrapbookScreen">
+
+    <!-- Top Decorative Banner -->
+    <header class="scrapbook-top-hero">
+      <div class="top-tagline">
+        <span class="sparkle-icon">✨</span>
+        <span class="italic-serif">A little brotherhood surprise built for Dhinesh</span>
+        <span class="heart-pulse">🔥</span>
+        <span class="sparkle-icon">✨</span>
+      </div>
+    </header>
+
+    <!-- SECTION 1: THE VINTAGE ENVELOPE, CAMERA FLATLAY & STORY NOTES -->
+    <section class="scrapbook-section section-envelope" id="sectionEnvelope">
+      <div class="container">
+
+        <div class="envelope-hero-layout">
+          <!-- Left/Center: Interactive Surprise Envelope with Vintage Camera Flatlay -->
+          <div class="flatlay-envelope-card">
+
+            <div class="interactive-envelope" id="interactiveEnvelope" role="button" tabindex="0"
+              aria-label="Click to open letter envelope">
+              <div class="envelope-back"></div>
+              <div class="envelope-letter" id="envelopeLetter">
+                <div class="letter-inner">
+                  <div class="letter-heading">For Dhinesh</div>
+                  <div class="letter-sub">to my brother from another mother ⚡</div>
+                  <p class="letter-snippet">"No matter where life takes us, you'll always have a brother in your
+                    corner..."</p>
+                  <span class="letter-tap-hint">↓ Scroll down for the full story ↓</span>
+                </div>
+              </div>
+              <div class="envelope-front"></div>
+              <div class="envelope-flap" id="envelopeFlap">
+                <div class="wax-seal">📩</div>
+              </div>
+              <div class="click-me-badge" id="envelopeClickBadge">click me! 👆</div>
+            </div>
+
+            <!-- Flatlay Visual: Vintage Camera, Shades, Watch & Chai -->
+            <div class="camera-flatlay-wrapper">
+              <img src="assets/day_one.jpg"
+                alt="Day one college memories with the bro"
+                class="camera-flatlay-img zoomable-img">
+              <div class="photo-tag-sticker">35MM</div>
+              <div class="bro-badge-sticker">DAY ONE</div>
+            </div>
+
+          </div>
+
+          <!-- Right: Brotherhood Note Card #1 -->
+          <div class="story-note-card card-rotate-1">
+            <div class="washi-tape tape-center-top"></div>
+            <div class="note-paper">
+              <p class="story-text">
+                Late night rides, roadside chai talks ☕, nonstop ah oruthar oruthara kalaaikkuradhu 😂, thevai
+                padumbodhu orutharukku oruthar support ah irukkuradhu nu... Andha random ah nadandha ordinary days
+                ellamey inniku namma life la best memories ah maariduchu! 🫂✨
+              </p>
+              <p class="story-text highlight-bold">
+                Inniku un day da Dikki! 🥳🔥
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secondary Quote & Polaroid Row -->
+        <div class="polaroid-story-row">
+          <div class="story-note-card card-rotate-2">
+            <div class="washi-tape tape-left-top"></div>
+            <div class="note-paper">
+              <p class="story-text">
+                Namma friendship ah pathi oru time capsule pannom na, athula kandippa neraya blurry photos, 2 AM voice
+                notes, namakku mattum puriyura mokka jokes, sudden ah plan panni suthuna moments nu ellame irukkum da
+                😂❤️
+              </p>
+              <p class="story-text">
+                Andha time la perusa edhuvum yosikama pannadhu laam ippo nenacha semma memories ah irukku. Innum ippadi
+                neraya memories create pannanum da machan! 🫂
+              </p>
+              <p class="story-text highlight-bold">
+                Nee nenachadhu ellame nadakkanum, unakku pudichadha achieve pannanum. Life la nalla irukkanum, nalla
+                level ku poganum. Unakku ellamey best ah dhaan nadakkanum da! ❤️🔥
+              </p>
+            </div>
+          </div>
+
+          <!-- Polaroid Photo with Tape -->
+          <div class="polaroid-taped card-rotate-right" data-tilt>
+            <div class="washi-tape tape-top-right"></div>
+            <div class="polaroid-frame">
+              <img src="assets/always_smiling.jpg" alt="Always keep that winning smile, Dhinesh"
+                class="polaroid-pic zoomable-img">
+              <div class="polaroid-footer">
+                <span class="caption-handwritten">always keep smiling, bro ⚡</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 2: OPEN SPIRAL BINDER JOURNAL / SCRAPBOOK NOTEBOOK -->
+    <section class="scrapbook-section section-spiral-journal" id="sectionJournal">
+      <div class="container">
+
+        <div class="journal-section-heading">
+          <span class="handwritten-title">The Brotherhood Pact 🤝🔥</span>
+        </div>
+
+        <!-- Realistic Open Spiral Scrapbook Notebook -->
+        <div class="spiral-book-container">
+
+          <!-- Realistic Metal Spiral Binding in Center -->
+          <div class="spiral-binding" aria-hidden="true">
+            <span class="spiral-ring"></span>
+            <span class="spiral-ring"></span>
+            <span class="spiral-ring"></span>
+            <span class="spiral-ring"></span>
+            <span class="spiral-ring"></span>
+            <span class="spiral-ring"></span>
+            <span class="spiral-ring"></span>
+            <span class="spiral-ring"></span>
+            <span class="spiral-ring"></span>
+            <span class="spiral-ring"></span>
+          </div>
+
+          <!-- Left Page: The Bro Code Vows -->
+          <div class="notebook-page page-left">
+            <div class="page-corner-decor">🏆</div>
+            <div class="bro-decor-badge">
+              <span class="decor-pact-icons">🤝 ♾️ ⚡</span>
+            </div>
+
+            <div class="page-handwritten-note bro-note-body">
+              <h2 class="hand-wish-title">Dhinesh &amp; The Crew ⚡</h2>
+              <div class="bro-note-lines">
+                <p>❤️ Nee eppo venumnaalum call pannalam da, adhukku time paakanum, yosikkanum nu edhuvum illa.</p>
+                <p>💬 Unkitta pesuna enakku oru clarity kedaikkum nu nee sonnadhu enakku nyabagam irukku. Adhe maari edhavadhu irundha enkittayum pesu da.</p>
+                <p>🫂 Naan eppovum ipdi dhaan iruppen. Nee koopta kandippa iruppen. Aana nee dhaan ippo call panradha konjam korachita.</p>
+              </div>
+              <div class="hand-emblem">⚡</div>
+            </div>
+
+            <div class="page-doodles">
+              <span class="doodle-star">⭐</span>
+              <span class="doodle-sparkle">✨</span>
+              <span class="doodle-fire">🔥</span>
+            </div>
+          </div>
+
+          <!-- Right Page: Striped Backing & Brotherhood Polaroid -->
+          <div class="notebook-page page-right">
+            <div class="striped-card-bg">
+              <div class="badge-ribbon">certified day-one 🏆</div>
+
+              <div class="notebook-polaroid">
+                <div class="washi-tape tape-corner-1"></div>
+                <div class="washi-tape tape-corner-2"></div>
+                <img src="assets/brothers_for_life.jpg" alt="Brothers For Life — unforgettable car ride memories"
+                  class="polaroid-pic zoomable-img">
+                <div class="notebook-polaroid-caption">
+                  <span class="cursive-sign">Brothers For Life ⚡</span>
+                  <div class="star-stickers">⭐⭐⭐</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 3: VINTAGE 35mm FILM STRIP REEL -->
+    <section class="scrapbook-section section-filmstrip" id="sectionFilmstrip">
+      <div class="container">
+
+        <div class="filmstrip-header">
+          <div class="reel-badge-sticker">🎞️</div>
+          <h2 class="section-title-curated">Candid Moments &amp; Core Memories</h2>
+          <p class="filmstrip-subtitle">A reel of legendary times that live rent-free in the group chat 🎬</p>
+          <div class="gold-star-cluster">⭐⭐⭐</div>
+        </div>
+
+        <!-- 35mm Film Strip Container -->
+        <div class="filmstrip-reel-wrapper">
+          <div class="filmstrip-reel" id="filmstripReel">
+
+            <!-- Frame 1 (Photo) -->
+            <div class="film-frame" data-frame="21">
+              <div class="film-sprocket-row top"></div>
+              <div class="film-photo-container">
+                <img src="assets/film_photo_1.jpg" alt="" class="film-img zoomable-img">
+                <span class="film-code">21 &nbsp; KODAK 400</span>
+              </div>
+              <div class="film-sprocket-row bottom"></div>
+            </div>
+
+            <!-- Frame 2 (Video) -->
+            <div class="film-frame film-frame-video" data-frame="21A" data-video-src="assets/film_video_1.mp4"
+              role="button" tabindex="0" aria-label="Play memory video 1">
+              <div class="film-sprocket-row top"></div>
+              <div class="film-photo-container">
+                <video src="assets/film_video_1.mp4#t=0.5" class="film-video zoomable-video" muted playsinline
+                  preload="metadata"></video>
+                <span class="video-play-badge" aria-hidden="true">▶</span>
+                <span class="film-code">21A &nbsp; KODAK 400</span>
+              </div>
+              <div class="film-sprocket-row bottom"></div>
+            </div>
+
+            <!-- Frame 3 (Photo) -->
+            <div class="film-frame" data-frame="22">
+              <div class="film-sprocket-row top"></div>
+              <div class="film-photo-container">
+                <img src="assets/film_photo_2.jpg" alt="" class="film-img zoomable-img">
+                <span class="film-code">22 &nbsp; KODAK 400</span>
+              </div>
+              <div class="film-sprocket-row bottom"></div>
+            </div>
+
+            <!-- Frame 4 (Video) -->
+            <div class="film-frame film-frame-video" data-frame="22A" data-video-src="assets/film_video_2.mp4"
+              role="button" tabindex="0" aria-label="Play memory video 2">
+              <div class="film-sprocket-row top"></div>
+              <div class="film-photo-container">
+                <video src="assets/film_video_2.mp4#t=0.5" class="film-video zoomable-video" muted playsinline
+                  preload="metadata"></video>
+                <span class="video-play-badge" aria-hidden="true">▶</span>
+                <span class="film-code">22A &nbsp; KODAK 400</span>
+              </div>
+              <div class="film-sprocket-row bottom"></div>
+            </div>
+
+            <!-- Frame 5 (Photo) -->
+            <div class="film-frame" data-frame="23">
+              <div class="film-sprocket-row top"></div>
+              <div class="film-photo-container">
+                <img src="assets/film_photo_3.jpg" alt="" class="film-img zoomable-img">
+                <span class="film-code">23 &nbsp; KODAK 400</span>
+              </div>
+              <div class="film-sprocket-row bottom"></div>
+            </div>
+
+            <!-- Frame 6 (Video) -->
+            <div class="film-frame film-frame-video" data-frame="23A" data-video-src="assets/film_video_3.mp4"
+              role="button" tabindex="0" aria-label="Play memory video 3">
+              <div class="film-sprocket-row top"></div>
+              <div class="film-photo-container">
+                <video src="assets/film_video_3.mp4#t=0.5" class="film-video zoomable-video" muted playsinline
+                  preload="metadata"></video>
+                <span class="video-play-badge" aria-hidden="true">▶</span>
+                <span class="film-code">23A &nbsp; KODAK 400</span>
+              </div>
+              <div class="film-sprocket-row bottom"></div>
+            </div>
+
+            <!-- Frame 7 (Photo) -->
+            <div class="film-frame" data-frame="24">
+              <div class="film-sprocket-row top"></div>
+              <div class="film-photo-container">
+                <img src="assets/film_photo_4.jpg" alt="" class="film-img zoomable-img">
+                <span class="film-code">24 &nbsp; KODAK 400</span>
+              </div>
+              <div class="film-sprocket-row bottom"></div>
+            </div>
+
+            <!-- Frame 8 (Video) -->
+            <div class="film-frame film-frame-video" data-frame="24A" data-video-src="assets/film_video_4.mp4"
+              role="button" tabindex="0" aria-label="Play memory video 4">
+              <div class="film-sprocket-row top"></div>
+              <div class="film-photo-container">
+                <video src="assets/film_video_4.mp4#t=0.5" class="film-video zoomable-video" muted playsinline
+                  preload="metadata"></video>
+                <span class="video-play-badge" aria-hidden="true">▶</span>
+                <span class="film-code">24A &nbsp; KODAK 400</span>
+              </div>
+              <div class="film-sprocket-row bottom"></div>
+            </div>
+
+            <!-- Frame 9 (Video) -->
+            <div class="film-frame film-frame-video" data-frame="25" data-video-src="assets/film_video_5.mp4"
+              role="button" tabindex="0" aria-label="Play memory video 5">
+              <div class="film-sprocket-row top"></div>
+              <div class="film-photo-container">
+                <video src="assets/film_video_5.mp4#t=0.5" class="film-video zoomable-video" muted playsinline
+                  preload="metadata"></video>
+                <span class="video-play-badge" aria-hidden="true">▶</span>
+                <span class="film-code">25 &nbsp; KODAK 400</span>
+              </div>
+              <div class="film-sprocket-row bottom"></div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Scalloped Stamp Paper Card below filmstrip -->
+        <div class="scalloped-letter-card">
+          <div class="scalloped-border-edge"></div>
+          <div class="scalloped-content">
+            <span class="stamp-post-mark">AIR MAIL ✈️</span>
+            <p class="scallop-text">
+              "Here's to building our dreams from scratch, leveling up together, and still laughing at the exact same
+              dumb jokes ten years from now. Same brotherhood, bigger milestones. 🤝🔥"
+            </p>
+            <div class="scallop-signature">— always got your back, your bro ⚡</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 4: A FEW TRUTHS ABOUT YOU (Interactive Flip Cards) -->
+    <section class="scrapbook-section section-secrets" id="sectionSecrets">
+      <div class="container">
+
+        <div class="secrets-header">
+          <span class="humor-tag">CONFIDENTIAL DOSSIER 🕵️‍♂️</span>
+          <h2 class="section-title-secrets">4 Unfiltered Truths About Dhinesh 💀</h2>
+          <p class="secrets-subtitle">Tap the pinned cards below to unlock the classified bro files 🤫</p>
+        </div>
+
+        <div class="cards-grid">
+
+          <!-- Card 1 -->
+          <div class="flip-card" tabindex="0" role="button" aria-label="Flip card for Worst-Timing Laughs">
+            <div class="flip-inner">
+              <div class="flip-front card-color-1">
+                <div class="pin-sticker">📌</div>
+                <div class="card-emoji">😂</div>
+                <h3 class="card-front-title">Laughing at the Worst Timing</h3>
+                <span class="tap-hint">Tap to flip 🔄</span>
+              </div>
+              <div class="flip-back">
+                <div class="card-badge">Certified Menace 💯</div>
+                <p class="card-back-text">
+                  Even in the deadest, most serious room, one quick glance across the table and it's game over —
+                  instant uncontrollable laughter for zero reason!
+                </p>
+                <div class="card-tag">#ZeroFilter</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="flip-card" tabindex="0" role="button" aria-label="Flip card for 5 Minutes Away Myth">
+            <div class="flip-inner">
+              <div class="flip-front card-color-2">
+                <div class="pin-sticker">📌</div>
+                <div class="card-emoji">⏱️</div>
+                <h3 class="card-front-title">The "I'm 5 Mins Away" Myth</h3>
+                <span class="tap-hint">Tap to flip 🔄</span>
+              </div>
+              <div class="flip-back">
+                <div class="card-badge">Time Distortion Pro 🛵</div>
+                <p class="card-back-text">
+                  When Dhinesh says "machan 5 mins la varen, on the way", the whole gang knows he literally just woke up
+                  and hasn't even touched his keys yet.
+                </p>
+                <div class="card-tag">#5MinsForever</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="flip-card" tabindex="0" role="button" aria-label="Flip card for Midnight Chai Philosophers">
+            <div class="flip-inner">
+              <div class="flip-front card-color-3">
+                <div class="pin-sticker">📌</div>
+                <div class="card-emoji">☕</div>
+                <h3 class="card-front-title">2 AM Chai &amp; Life Philosophy</h3>
+                <span class="tap-hint">Tap to flip 🔄</span>
+              </div>
+              <div class="flip-back">
+                <div class="card-badge">Midnight Council 🧠</div>
+                <p class="card-back-text">
+                  Every casual late-night tea run somehow turns into a two-hour deep talk about life, career goals,
+                  million-dollar startup ideas, and fixing the world.
+                </p>
+                <div class="card-tag">#NightOwls</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="flip-card" tabindex="0" role="button" aria-label="Flip card for Zero-Judgment Vault">
+            <div class="flip-inner">
+              <div class="flip-front card-color-4">
+                <div class="pin-sticker">📌</div>
+                <div class="card-emoji">🛡️</div>
+                <h3 class="card-front-title">The Zero-Judgment Vault</h3>
+                <span class="tap-hint">Tap to flip 🔄</span>
+              </div>
+              <div class="flip-back">
+                <div class="card-badge">Lifetime Brotherhood 🔒</div>
+                <p class="card-back-text">
+                  Every wild story, bad decision, unfiltered rant, and secret stays locked in the vault forever. No
+                  lectures — just solid backup whenever you need it.
+                </p>
+                <div class="card-tag">#DayOneBro</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 5: THE HEARTFELT BROTHERHOOD LETTER -->
+    <section class="scrapbook-section section-letter" id="sectionLetter">
+      <div class="container">
+
+        <div class="letter-parchment-wrapper">
+          <div class="letter-top-clip">📎</div>
+
+          <div class="parchment-sheet">
+            <div class="parchment-header">
+              <span class="letter-date">A Real Note From Your Bro ⚡</span>
+              <h2 class="letter-salutation">Happy Birthday Dikki! 👑🔥</h2>
+            </div>
+
+            <div class="parchment-body">
+              <p>
+                Evlo naal aachu nu therila, aana namma friendship la irukkura memories ellame special ah irukku. 😂❤️
+                Eppovum ipdiye happy ah iru, unakku pudichadha pannu, nee nenachadhu ellame achieve pannu karuvaya!
+              </p>
+
+              <p>
+                Life la evlo busy ah irundhaalum, edhavadhu irundha eppovum call pannu. Oru call distance la dhaan
+                irukken. Nee koopta kandippa iruppen! 🫂
+              </p>
+
+              <div class="core-truth-card">
+                <p class="truth-line">
+                  Innikku vara mudiyalanu nenachikaatha da. Enakku inga veetla konjam vela irukku, avlodhaan. Nee
+                  edhuvum thappa yosichikaatha. Anikku sonnadhu dhaan, neenga ellam enakku mukkiyam dhaan da. ❤️
+                </p>
+              </div>
+
+              <p>
+                Sila peru sila vidhama pesuradhu enakku pudikala, adhanaala dhaan konjam naala yaar kittayum sariyaa
+                pesama irundhen. Aana adhukaga naan yaarayum ignore pannala da. Nee mattum edhuvum manasula vachikaatha.
+              </p>
+
+              <p>
+                Edha irundhaalum enkitta direct ah kelu da, naan kandippa solren. Andha situation appadi irundhuchu,
+                avlodhaan. Ippo kooda idhellam unna kitta dhaan open ah solren. Mathavanga ellarum ennai thappa
+                purinjikitaanga, aana nee appadi nenachika koodadhunu dhaan solren. Annikku sonnadhu dhaan, neenga
+                ellam enakku mukkiyam! ❤️🫂
+              </p>
+
+              <p>
+                Indha year unakku neraya happiness, success and nalla memories kedaikkanum. Keep winning and keep
+                rocking karuvaya! ⚡🔥
+              </p>
+
+              <p class="letter-closing-highlight">
+                Stay the same Dikki! ❤️🤝
+              </p>
+
+              <div class="letter-signoff">
+                <span class="signoff-words">— Always in your corner,</span>
+                <span class="signoff-name">Your Day-One Bro ⚡</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 6: INTERACTIVE WISH CANDLE -->
+    <section class="scrapbook-section section-celebration" id="sectionCelebration">
+      <div class="container celebration-container">
+
+        <h2 class="celebration-title">Make A Wish For The Year Ahead! ✨</h2>
+        <p class="celebration-subtitle">Tap the celebration candle below to lock in your wish 🔥</p>
+
+        <!-- Interactive Cake with Flickering Flame -->
+        <div class="cake-interactive-box" id="cakeInteractive" role="button" tabindex="0"
+          aria-label="Tap to blow out the wish candle">
+          <div class="cake-illustration">
+            <!-- Candle & Flame -->
+            <div class="candle-stick">
+              <div class="flame-glow" id="candleFlame">
+                <div class="flame-core"></div>
+              </div>
+            </div>
+            <!-- Cake Layers -->
+            <div class="cake-top-tier">
+              <div class="frosting-drips">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="cake-bottom-tier">
+              <div class="cake-accents">⭐ 🔥 ⭐</div>
+            </div>
+            <div class="cake-plate"></div>
+          </div>
+          <div class="cake-prompt" id="cakePrompt">Tap to blow the candle 🕯️💨</div>
+        </div>
+
+        <!-- Wish Revealed Message (Hidden until blown) -->
+        <div class="wish-reveal-box" id="wishRevealBox">
+          <div class="wish-confetti-badge">✨ WISH LOCKED IN! ✨</div>
+          <h3 class="wish-heading">Here's to your biggest, best year yet!</h3>
+          <p class="wish-body">Wishing you unstoppable success, solid health, endless laughs with the crew, and pure
+            peace of mind, Dhinesh! 🏆⚡</p>
+        </div>
+
+        <!-- Back to Top Button -->
+        <div class="scrapbook-footer-actions">
+          <button type="button" class="back-to-top-btn" id="backToTopBtn">
+            ↑ Scroll back to the top
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <footer class="scrapbook-footer">
+      <p>Built for Dhinesh ⚡ • Brotherhood Edition • Secret Code 33</p>
+    </footer>
+
+  </main>
+
+  <!-- =========================================================
+       PHOTO LIGHTBOX MODAL (Click any photo to zoom)
+       ========================================================= -->
+  <div class="lightbox-modal" id="lightboxModal" aria-hidden="true" role="dialog">
+    <button class="lightbox-close-btn" id="lightboxCloseBtn" aria-label="Close photo preview">✕</button>
+    <div class="lightbox-content">
+      <img src="" alt="Enlarged photo view" class="lightbox-img" id="lightboxImg">
+      <video id="lightboxVideo" class="lightbox-video" controls playsinline></video>
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

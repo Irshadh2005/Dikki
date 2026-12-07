@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#13223b"/>
+      <stop offset="45%" stop-color="#40335c"/>
+      <stop offset="78%" stop-color="#d96b43"/>
+      <stop offset="100%" stop-color="#f6c85f"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="68%" r="35%">
+      <stop offset="0%" stop-color="#ffe89c" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#f59e42" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#d96b43" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <circle cx="400" cy="400" r="240" fill="url(#sun)"/>
+  <circle cx="400" cy="410" r="68" fill="#ffe28a" opacity="0.9"/>
+  <!-- Distant skyline & hills -->
+  <path d="M0 430 Q180 380 360 420 T800 400 L800 600 L0 600 Z" fill="#182236" opacity="0.75"/>
+  <!-- Rooftop parapet wall -->
+  <rect x="0" y="455" width="800" height="145" fill="#101826"/>
+  <rect x="0" y="450" width="800" height="12" fill="#233149"/>
+  <!-- Two male friends sitting side-by-side -->
+  <!-- Friend 1 (Left) -->
+  <g transform="translate(275,260)">
+    <ellipse cx="45" cy="25" rx="21" ry="23" fill="#0d131f"/>
+    <path d="M24 20 Q45 0 66 20" fill="#0d131f"/>
+    <path d="M18 52 Q45 45 72 52 L82 145 L10 145 Z" fill="#17243b"/>
+    <path d="M70 68 L108 110" stroke="#17243b" stroke-width="18" stroke-linecap="round"/>
+    <path d="M14 145 L-4 205 L20 205 L36 150 Z" fill="#0d131f"/>
+    <path d="M52 145 L62 205 L84 205 L78 145 Z" fill="#0d131f"/>
+  </g>
+  <!-- Friend 2 (Right - Dhinesh) -->
+  <g transform="translate(415,250)">
+    <ellipse cx="45" cy="25" rx="22" ry="24" fill="#0d131f"/>
+    <path d="M23 18 Q48 -4 69 20" fill="#0d131f"/>
+    <path d="M15 53 Q45 45 76 53 L84 155 L10 155 Z" fill="#1e2d47"/>
+    <!-- Fist bump / arm gesture -->
+    <path d="M18 72 L-22 108" stroke="#1e2d47" stroke-width="18" stroke-linecap="round"/>
+    <path d="M20 155 L14 212 L38 212 L44 155 Z" fill="#0d131f"/>
+    <path d="M56 155 L74 212 L96 212 L80 155 Z" fill="#0d131f"/>
+  </g>
+  <!-- Stars in upper sky -->
+  <g fill="#ffe8a3" opacity="0.7">
+    <circle cx="120" cy="80" r="2"/>
+    <circle cx="230" cy="55" r="1.5"/>
+    <circle cx="640" cy="95" r="2.2"/>
+    <circle cx="710" cy="60" r="1.5"/>
+    <circle cx="530" cy="45" r="1.8"/>
+  </g>
+  <!-- Subtle vintage vignette -->
+  <rect width="800" height="600" fill="none" stroke="#0b111c" stroke-width="24" opacity="0.35"/>
+</svg>
+

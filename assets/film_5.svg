@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" width="480" height="600">
+  <defs>
+    <linearGradient id="cityNight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b1322"/>
+      <stop offset="60%" stop-color="#1e2f4d"/>
+      <stop offset="100%" stop-color="#2c3e5e"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="600" fill="url(#cityNight)"/>
+  <!-- Moon & stars -->
+  <circle cx="385" cy="95" r="28" fill="#fef08a" opacity="0.9"/>
+  <g fill="#ffffff" opacity="0.6">
+    <circle cx="75" cy="80" r="2"/>
+    <circle cx="150" cy="55" r="1.5"/>
+    <circle cx="245" cy="95" r="2"/>
+    <circle cx="310" cy="60" r="1.5"/>
+  </g>
+  <!-- Campus / city skyline -->
+  <path d="M0 390 L0 310 L65 310 L65 270 L130 270 L130 330 L210 330 L210 250 L295 250 L295 315 L370 315 L370 280 L480 280 L480 390 Z" fill="#0f172a"/>
+  <!-- Lit windows -->
+  <g fill="#f6c85f" opacity="0.75">
+    <rect x="80" y="290" width="12" height="14"/>
+    <rect x="102" y="290" width="12" height="14"/>
+    <rect x="230" y="275" width="14" height="16"/>
+    <rect x="260" y="275" width="14" height="16"/>
+    <rect x="395" y="305" width="14" height="16"/>
+  </g>
+  <!-- Steps / Hangout ledge -->
+  <rect x="0" y="425" width="480" height="55" fill="#172336"/>
+  <rect x="0" y="480" width="480" height="60" fill="#111a29"/>
+  <rect x="0" y="540" width="480" height="60" fill="#0b111c"/>
+  <!-- Crew sitting on steps -->
+  <g fill="#080d16">
+    <circle cx="150" cy="355" r="20"/>
+    <path d="M124 382 Q150 374 176 382 L182 448 L118 448 Z"/>
+    <circle cx="240" cy="346" r="21"/>
+    <path d="M212 374 Q240 366 268 374 L274 448 L206 448 Z"/>
+    <circle cx="330" cy="358" r="20"/>
+    <path d="M304 384 Q330 376 356 384 L362 448 L298 448 Z"/>
+  </g>
+</svg>
+

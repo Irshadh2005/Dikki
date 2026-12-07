@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" width="480" height="600">
+  <defs>
+    <linearGradient id="nightChai" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#090f1a"/>
+      <stop offset="60%" stop-color="#182538"/>
+      <stop offset="100%" stop-color="#2b1e16"/>
+    </linearGradient>
+    <radialGradient id="lampGlow" cx="50%" cy="32%" r="48%">
+      <stop offset="0%" stop-color="#ffd56b" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#ffd56b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="480" height="600" fill="url(#nightChai)"/>
+  <circle cx="240" cy="195" r="210" fill="url(#lampGlow)"/>
+  <!-- Street lamp -->
+  <rect x="234" y="95" width="10" height="335" fill="#111827"/>
+  <ellipse cx="239" cy="95" rx="28" ry="10" fill="#ffe599"/>
+  <!-- Roadside chai counter -->
+  <rect x="75" y="425" width="330" height="175" rx="6" fill="#231710"/>
+  <rect x="65" y="415" width="350" height="16" rx="4" fill="#473020"/>
+  <!-- Two steaming chai glasses -->
+  <g transform="translate(185, 368)">
+    <polygon points="8,47 34,47 38,10 4,10" fill="#d97706" opacity="0.88" stroke="#f3f4f6" stroke-width="2"/>
+    <path d="M14 2 Q18 -10 12 -20" fill="none" stroke="#fef3c7" stroke-width="2.5" opacity="0.65" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(255, 368)">
+    <polygon points="8,47 34,47 38,10 4,10" fill="#d97706" opacity="0.88" stroke="#f3f4f6" stroke-width="2"/>
+    <path d="M22 2 Q26 -10 20 -20" fill="none" stroke="#fef3c7" stroke-width="2.5" opacity="0.65" stroke-linecap="round"/>
+  </g>
+  <!-- Two bros silhouettes talking -->
+  <circle cx="135" cy="275" r="24" fill="#0b101b"/>
+  <path d="M100 306 Q135 296 170 306 L176 425 L94 425 Z" fill="#0f172a"/>
+  <circle cx="345" cy="278" r="24" fill="#0b101b"/>
+  <path d="M310 308 Q345 298 380 308 L386 425 L304 425 Z" fill="#162033"/>
+</svg>
+

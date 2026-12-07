@@ -1,0 +1,1990 @@
+/* =========================================================
+   DHINESH BROTHERHOOD SCRAPBOOK - SECRET CODE & JOURNAL
+   Aesthetic: Midnight Navy & Burnished Gold Vintage Scrapbook
+   100% Static Vanilla CSS - Zero Dependencies
+   ========================================================= */
+
+/* --- Design Tokens & Variables --- */
+:root {
+  --bg-deep: #0b1320;
+  --bg-primary: #111d30;
+  --bg-light: #1a2c47;
+  --bg-glow: #253d61;
+
+  --c-cream: #fff9f0;
+  --c-parchment: #fdf6ec;
+  --c-paper-lines: #ebd9c3;
+
+  --c-gold: #f6c85f;
+  --c-gold-bright: #ffe082;
+  --c-gold-dark: #b8860b;
+
+  --c-accent: #1d3557;
+  --c-ember: #d9483b;
+  --c-ember-dark: #9e2a20;
+
+  --c-gift-black: #151720;
+  --c-gift-ribbon: #d9483b;
+  --c-gift-gold: #ffca28;
+
+  --c-text-dark: #1d2430;
+  --c-text-muted: #515d70;
+  --c-text-white: #ffffff;
+
+  /* Fonts */
+  --font-handwriting: 'Caveat', cursive;
+  --font-cursive: 'Dancing Script', 'Sacramento', cursive;
+  --font-editorial: 'Playfair Display', Georgia, serif;
+  --font-body: 'Outfit', system-ui, -apple-system, sans-serif;
+
+  /* Shadows */
+  --shadow-polaroid: 0 14px 30px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.25);
+  --shadow-card: 0 10px 25px rgba(0, 0, 0, 0.32);
+  --shadow-glow: 0 0 20px rgba(255, 202, 40, 0.45);
+}
+
+/* --- Base & Reset --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--c-text-white);
+  background-color: var(--bg-primary);
+  background-image:
+    radial-gradient(circle at 50% 20%, rgba(45, 78, 124, 0.45) 0%, transparent 60%),
+    radial-gradient(circle at 80% 80%, rgba(8, 15, 28, 0.75) 0%, transparent 70%),
+    radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+  background-attachment: fixed;
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* --- Ambient Floating Particles --- */
+.particles-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  animation: floatUp 8s linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(105vh) scale(0.7) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-50px) scale(1.1) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* --- Floating Audio & Lock Control Bar --- */
+.audio-control-bar {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 100;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.audio-btn, .lock-back-btn {
+  background: rgba(15, 23, 36, 0.88);
+  border: 1px solid rgba(255, 202, 40, 0.4);
+  color: var(--c-gold-bright);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  backdrop-filter: blur(8px);
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+}
+
+.audio-btn:hover, .lock-back-btn:hover {
+  background: rgba(26, 40, 62, 0.95);
+  border-color: var(--c-gold);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.audio-btn.playing {
+  border-color: var(--c-gold);
+  color: #ffe8a3;
+  animation: subtlePulse 2s infinite ease-in-out;
+}
+
+@keyframes subtlePulse {
+  0%, 100% { box-shadow: 0 0 10px rgba(246, 200, 95, 0.25); }
+  50% { box-shadow: 0 0 20px rgba(246, 200, 95, 0.55); }
+}
+
+/* =========================================================
+   SCREEN VIEWS (Screen 1 vs Screen 2)
+   ========================================================= */
+.screen-view {
+  width: 100%;
+  min-height: 100vh;
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.active-screen {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hidden-screen {
+  display: none;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+/* =========================================================
+   SCREEN 1: SECRET CODE KEYPAD (Code: 33)
+   ========================================================= */
+#secretCodeScreen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 16px;
+  position: relative;
+  z-index: 2;
+}
+
+.lock-wrapper {
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 40px;
+  align-items: center;
+}
+
+/* Left: Polaroid Collage */
+.lock-polaroid-container {
+  display: flex;
+  justify-content: center;
+}
+
+.lock-polaroid {
+  background: var(--c-cream);
+  padding: 14px 14px 22px 14px;
+  border-radius: 4px;
+  box-shadow: var(--shadow-polaroid);
+  transform: rotate(-3.5deg);
+  position: relative;
+  max-width: 340px;
+  width: 100%;
+  transition: transform 0.3s ease;
+}
+
+.lock-polaroid:hover {
+  transform: rotate(-1deg) scale(1.02);
+}
+
+/* Washi Tape styling */
+.washi-tape {
+  position: absolute;
+  width: 110px;
+  height: 28px;
+  background: rgba(246, 200, 95, 0.72);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
+  z-index: 5;
+  clip-path: polygon(4% 0%, 96% 0%, 100% 50%, 96% 100%, 4% 100%, 0% 50%);
+}
+
+.tape-top {
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%) rotate(2deg);
+}
+
+.tape-center-top {
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1deg);
+}
+
+.tape-left-top {
+  top: -12px;
+  left: 20px;
+  transform: rotate(-4deg);
+}
+
+.tape-top-right {
+  top: -14px;
+  right: 20px;
+  transform: rotate(5deg);
+}
+
+.tape-corner-1 {
+  top: -10px;
+  left: -15px;
+  width: 80px;
+  transform: rotate(-35deg);
+}
+
+.tape-corner-2 {
+  bottom: -10px;
+  right: -15px;
+  width: 80px;
+  transform: rotate(-35deg);
+}
+
+.photo-wrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #141c2b;
+  aspect-ratio: 3 / 4;
+}
+
+.polaroid-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+.corner-sticker-left {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  font-size: 1.7rem;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+}
+
+.corner-sticker-right {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 1.6rem;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+  animation: sparkPulse 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes sparkPulse {
+  0% { transform: scale(1) rotate(-4deg); }
+  100% { transform: scale(1.15) rotate(8deg); }
+}
+
+.polaroid-caption {
+  margin-top: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--c-text-dark);
+}
+
+.caption-handwritten {
+  font-family: var(--font-handwriting);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1c283b;
+}
+
+.stamp-icon {
+  border: 1.5px dashed var(--c-ember-dark);
+  color: var(--c-ember-dark);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 3px 6px;
+  border-radius: 3px;
+  transform: rotate(6deg);
+}
+
+/* Right: Secret Code Keypad */
+.lock-keypad-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.lock-badge {
+  display: inline-block;
+  background: rgba(255, 202, 40, 0.15);
+  border: 1px solid rgba(255, 202, 40, 0.45);
+  color: var(--c-gold-bright);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.lock-title {
+  font-family: var(--font-body);
+  font-size: 2.1rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.highlight-text {
+  color: var(--c-gold-bright);
+  text-shadow: 0 0 12px rgba(255, 202, 40, 0.5);
+  font-weight: 800;
+}
+
+.lock-subtext {
+  font-size: 0.95rem;
+  color: #cad8ec;
+  margin-bottom: 22px;
+}
+
+/* Two Digit Display Boxes */
+.code-display {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.code-box {
+  width: 64px;
+  height: 72px;
+  background: rgba(10, 16, 28, 0.65);
+  border: 2.5px solid rgba(255, 255, 255, 0.65);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-handwriting);
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--c-gold-bright);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55), 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: all 0.25s ease;
+}
+
+.code-box.filled {
+  border-color: var(--c-gold);
+  background: rgba(20, 34, 56, 0.9);
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(255, 202, 40, 0.5);
+}
+
+.code-box.error {
+  border-color: #ff4d4d !important;
+  color: #ff4d4d !important;
+  animation: shake 0.4s ease-in-out;
+}
+
+.code-box.success {
+  border-color: #00e676 !important;
+  color: #00e676 !important;
+  box-shadow: 0 0 20px rgba(0, 230, 118, 0.6);
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+.code-feedback {
+  min-height: 24px;
+  font-size: 0.9rem;
+  color: #b7c8e0;
+  margin-bottom: 20px;
+  transition: all 0.3s ease;
+}
+
+.code-feedback.error-msg {
+  color: #ff7b7b;
+  font-weight: 600;
+}
+
+.code-feedback.success-msg {
+  color: #69f0ae;
+  font-weight: 700;
+}
+
+/* 3x3 Keypad Styled Like Gift Boxes */
+.gift-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  max-width: 290px;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.gift-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  outline: none;
+  touch-action: manipulation;
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.gift-btn:hover {
+  transform: translateY(-4px) scale(1.05);
+}
+
+.gift-btn:active {
+  transform: translateY(2px) scale(0.95);
+}
+
+/* Gift Box Visual */
+.gift-box-visual {
+  width: 78px;
+  height: 72px;
+  background: var(--c-gift-black);
+  border-radius: 8px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 202, 40, 0.25);
+  overflow: visible;
+}
+
+/* Ribbon Bow on Top of Gift Box */
+.gift-bow {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  z-index: 3;
+}
+
+.bow-loop {
+  width: 13px;
+  height: 10px;
+  border: 2px solid var(--c-gift-ribbon);
+  background: #e85d4a;
+  border-radius: 50% 50% 10% 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.bow-loop.left {
+  transform: rotate(-25deg);
+}
+
+.bow-loop.right {
+  transform: rotate(25deg) scaleX(-1);
+}
+
+.bow-knot {
+  width: 7px;
+  height: 7px;
+  background: var(--c-gift-gold);
+  border-radius: 50%;
+  z-index: 4;
+  margin: 0 -3px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.gift-ribbon-vertical {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 10px;
+  transform: translateX(-50%);
+  background: var(--c-gift-ribbon);
+  opacity: 0.72;
+}
+
+.gift-digit {
+  font-family: var(--font-handwriting);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--c-gift-gold);
+  z-index: 2;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  user-select: none;
+}
+
+/* Keypad Actions Row */
+.keypad-actions {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.keypad-action-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.keypad-action-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.hint-btn {
+  color: var(--c-gold-bright);
+  border-color: rgba(255, 202, 40, 0.45);
+}
+
+/* =========================================================
+   SCREEN 2: CONTINUOUS SCROLLING SCRAPBOOK WEBSITE
+   ========================================================= */
+#scrapbookScreen {
+  padding-bottom: 60px;
+}
+
+.container {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Top Hero Banner */
+.scrapbook-top-hero {
+  padding: 50px 20px 25px;
+  text-align: center;
+}
+
+.top-tagline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(11, 19, 32, 0.55);
+  padding: 10px 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 202, 40, 0.25);
+  backdrop-filter: blur(10px);
+}
+
+.italic-serif {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1.45rem;
+  letter-spacing: 0.5px;
+  color: #f4f7fb;
+}
+
+.heart-pulse {
+  display: inline-block;
+  animation: heartPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes heartPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+}
+
+/* Common Section Spacing */
+.scrapbook-section {
+  padding: 50px 0;
+  position: relative;
+}
+
+/* =========================================================
+   SECTION 1: ENVELOPE, CAMERA FLATLAY & POLAROID
+   ========================================================= */
+.envelope-hero-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 40px;
+  align-items: center;
+  margin-bottom: 50px;
+}
+
+.flatlay-envelope-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Interactive 3D Envelope */
+.interactive-envelope {
+  position: relative;
+  width: 270px;
+  height: 180px;
+  background: #fdf5e8;
+  border-radius: 6px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  user-select: none;
+}
+
+.interactive-envelope:hover {
+  transform: translateY(-4px) scale(1.02);
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: #f5e9d3;
+  border-radius: 6px;
+}
+
+.envelope-letter {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  height: 155px;
+  background: #ffffff;
+  border-radius: 4px;
+  padding: 14px 16px;
+  color: var(--c-text-dark);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.interactive-envelope.opened .envelope-letter {
+  transform: translateY(-90px);
+  z-index: 5;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+.letter-heading {
+  font-family: var(--font-cursive);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #162b49;
+  line-height: 1.2;
+}
+
+.letter-sub {
+  font-size: 0.8rem;
+  color: #55657d;
+  margin-bottom: 6px;
+}
+
+.letter-snippet {
+  font-family: var(--font-handwriting);
+  font-size: 1.1rem;
+  line-height: 1.3;
+  color: #1d2430;
+}
+
+.letter-tap-hint {
+  font-size: 0.7rem;
+  color: var(--c-ember-dark);
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+.envelope-front {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  background: #fdf5e8;
+  clip-path: polygon(0 40%, 50% 75%, 100% 40%, 100% 100%, 0 100%);
+  border-radius: 0 0 6px 6px;
+  z-index: 3;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 55%;
+  background: #faeed8;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  border-radius: 6px 6px 0 0;
+  transform-origin: top;
+  transition: transform 0.5s ease;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.interactive-envelope.opened .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.wax-seal {
+  position: absolute;
+  bottom: 6px;
+  font-size: 1.4rem;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.click-me-badge {
+  position: absolute;
+  bottom: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 202, 40, 0.95);
+  color: #161d29;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+  animation: bounceMini 1.5s infinite ease-in-out;
+}
+
+@keyframes bounceMini {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-4px); }
+}
+
+/* Camera Flatlay */
+.camera-flatlay-wrapper {
+  position: relative;
+  max-width: 320px;
+  width: 100%;
+  border-radius: 14px;
+  overflow: visible;
+}
+
+.camera-flatlay-img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  display: block;
+}
+
+.photo-tag-sticker {
+  position: absolute;
+  top: 14px;
+  left: -12px;
+  background: #f7e4be;
+  color: #3d2510;
+  border: 1px dashed #8a572a;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transform: rotate(-8deg);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+}
+
+.bro-badge-sticker {
+  position: absolute;
+  top: 14px;
+  right: -10px;
+  background: var(--c-ember);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  transform: rotate(8deg);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+}
+
+/* Scrapbook Story Note Paper Cards */
+.story-note-card {
+  position: relative;
+  background: var(--c-cream);
+  padding: 28px 24px;
+  border-radius: 4px;
+  box-shadow: var(--shadow-card);
+  color: var(--c-text-dark);
+}
+
+.card-rotate-1 {
+  transform: rotate(1deg);
+}
+
+.card-rotate-2 {
+  transform: rotate(-1.5deg);
+}
+
+.card-rotate-right {
+  transform: rotate(3deg);
+}
+
+.note-paper {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #242e3d;
+}
+
+.story-text {
+  margin-bottom: 14px;
+}
+
+.story-text:last-child {
+  margin-bottom: 0;
+}
+
+.highlight-bold {
+  font-weight: 600;
+  color: #162b49;
+}
+
+/* Polaroid & Story Row */
+.polaroid-story-row {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.polaroid-taped {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.polaroid-frame {
+  background: var(--c-cream);
+  padding: 14px 14px 20px;
+  border-radius: 3px;
+  box-shadow: var(--shadow-polaroid);
+  max-width: 320px;
+  width: 100%;
+}
+
+.polaroid-pic {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 2px;
+  display: block;
+}
+
+.polaroid-footer {
+  margin-top: 12px;
+  text-align: center;
+}
+
+/* Zoomable image cursor */
+.zoomable-img {
+  cursor: zoom-in;
+  transition: transform 0.25s ease;
+}
+
+.zoomable-img:hover {
+  transform: scale(1.02);
+}
+
+/* =========================================================
+   SECTION 2: OPEN SPIRAL BINDER JOURNAL / SCRAPBOOK
+   ========================================================= */
+.section-spiral-journal {
+  background: rgba(9, 15, 26, 0.45);
+  border-top: 1px dashed rgba(255, 255, 255, 0.15);
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.15);
+  padding: 60px 0;
+}
+
+.journal-section-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.handwritten-title {
+  font-family: var(--font-handwriting);
+  font-size: 2.3rem;
+  font-weight: 700;
+  color: var(--c-gold-bright);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+/* The Open Spiral Notebook */
+.spiral-book-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #fbf5eb;
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  position: relative;
+  overflow: visible;
+  border: 1px solid #ebd9c2;
+  margin: 0 auto;
+  max-width: 860px;
+}
+
+/* Metal Wire Spiral Rings in the Center */
+.spiral-binding {
+  position: absolute;
+  top: 16px;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.spiral-ring {
+  width: 28px;
+  height: 12px;
+  border: 3.5px solid #6b7280;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+}
+
+/* Left Page */
+.notebook-page {
+  padding: 35px 30px;
+  position: relative;
+  color: var(--c-text-dark);
+}
+
+.page-left {
+  border-right: 1px solid #e6d5bf;
+  background: #fdf8f0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.page-corner-decor {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  font-size: 1.5rem;
+}
+
+.bro-decor-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.decor-pact-icons {
+  font-size: 2rem;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+  animation: bounceMini 2.5s infinite ease-in-out;
+}
+
+.bro-note-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.bro-note-lines p {
+  font-family: var(--font-handwriting);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #1f2a3a;
+  margin: 0;
+}
+
+.page-handwritten-note {
+  margin-bottom: 16px;
+}
+
+.hand-wish-title {
+  font-family: var(--font-handwriting);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #162b49;
+  margin-bottom: 10px;
+}
+
+.hand-emblem {
+  font-size: 2rem;
+  color: var(--c-ember-dark);
+  margin-top: 6px;
+}
+
+.page-doodles {
+  display: flex;
+  gap: 14px;
+  font-size: 1.3rem;
+}
+
+/* Right Page */
+.page-right {
+  background: #fbf5eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.striped-card-bg {
+  width: 100%;
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px;
+  position: relative;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  border: 4px solid transparent;
+  background-image: linear-gradient(white, white),
+    repeating-linear-gradient(45deg, #1d3557, #1d3557 10px, #f6c85f 10px, #f6c85f 20px);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+.badge-ribbon {
+  background: #162b49;
+  color: #ffe082;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.notebook-polaroid {
+  position: relative;
+  background: #ffffff;
+  padding: 10px 10px 16px;
+  border-radius: 2px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  transform: rotate(1deg);
+}
+
+.notebook-polaroid img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 2px;
+  display: block;
+}
+
+.notebook-polaroid-caption {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cursive-sign {
+  font-family: var(--font-cursive);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #162b49;
+}
+
+.star-stickers {
+  font-size: 0.9rem;
+}
+
+/* =========================================================
+   SECTION 3: VINTAGE 35mm FILM STRIP REEL
+   ========================================================= */
+.filmstrip-header {
+  text-align: center;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.reel-badge-sticker {
+  font-size: 2.2rem;
+  margin-bottom: 6px;
+}
+
+.section-title-curated {
+  font-family: var(--font-editorial);
+  font-size: 2.2rem;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.filmstrip-subtitle {
+  font-size: 1rem;
+  color: #cad8ec;
+  margin-bottom: 10px;
+}
+
+.gold-star-cluster {
+  font-size: 1.2rem;
+  letter-spacing: 4px;
+}
+
+/* 35mm Film Reel Container */
+.filmstrip-reel-wrapper {
+  overflow-x: auto;
+  padding: 20px 10px 30px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-gold) rgba(0, 0, 0, 0.4);
+}
+
+.filmstrip-reel-wrapper::-webkit-scrollbar {
+  height: 8px;
+}
+
+.filmstrip-reel-wrapper::-webkit-scrollbar-thumb {
+  background: var(--c-gold);
+  border-radius: 4px;
+}
+
+.filmstrip-reel {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  margin: 0 auto;
+}
+
+/* Film Frame */
+.film-frame {
+  background: #0d0e12;
+  border: 1px solid #2b2f3a;
+  border-radius: 4px;
+  padding: 8px 12px;
+  width: 240px;
+  flex: 0 0 240px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.film-frame:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.75);
+}
+
+/* Sprocket Holes */
+.film-sprocket-row {
+  height: 14px;
+  background-image: radial-gradient(circle, #2b2f3a 45%, transparent 50%);
+  background-size: 18px 14px;
+  background-repeat: repeat-x;
+  margin: 2px 0;
+}
+
+.film-photo-container {
+  margin: 4px 0;
+  position: relative;
+  background: #000;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.film-img,
+.film-video {
+  width: 100%;
+  height: 270px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  filter: contrast(1.05);
+}
+
+.film-frame-video {
+  cursor: pointer;
+}
+
+.video-play-badge {
+  position: absolute;
+  top: calc(50% - 10px);
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(11, 19, 32, 0.78);
+  border: 2px solid var(--c-gold-bright);
+  color: var(--c-gold-bright);
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 3px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.film-frame-video:hover .video-play-badge {
+  transform: translate(-50%, -50%) scale(1.1);
+  background: rgba(22, 43, 73, 0.92);
+}
+
+.film-code {
+  display: block;
+  font-family: monospace;
+  font-size: 0.65rem;
+  color: #ff9900;
+  letter-spacing: 1px;
+  padding-top: 4px;
+  text-align: right;
+}
+
+/* Scalloped Stamp Paper Card */
+.scalloped-letter-card {
+  max-width: 680px;
+  margin: 30px auto 0;
+  background: #fbf6ec;
+  border-radius: 6px;
+  padding: 26px 30px;
+  color: var(--c-text-dark);
+  box-shadow: var(--shadow-card);
+  position: relative;
+  border: 2px dashed #d5c4aa;
+}
+
+.stamp-post-mark {
+  background: #162b49;
+  color: #ffe082;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.scallop-text {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: #1f2a3a;
+  margin-bottom: 12px;
+}
+
+.scallop-signature {
+  font-family: var(--font-handwriting);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--c-ember-dark);
+  text-align: right;
+}
+
+/* =========================================================
+   SECTION 4: CONFIDENTIAL BRO DOSSIER (Flip Cards)
+   ========================================================= */
+.section-secrets {
+  background: rgba(8, 13, 22, 0.45);
+  padding: 60px 0;
+}
+
+.secrets-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.humor-tag {
+  background: rgba(246, 200, 95, 0.16);
+  border: 1px solid rgba(246, 200, 95, 0.45);
+  color: var(--c-gold-bright);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+.section-title-secrets {
+  font-family: var(--font-body);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.secrets-subtitle {
+  font-size: 0.95rem;
+  color: #cad8ec;
+}
+
+/* 4 Interactive Flip Cards Grid */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 22px;
+}
+
+.flip-card {
+  background: transparent;
+  perspective: 1000px;
+  height: 250px;
+  cursor: pointer;
+  outline: none;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.flip-card.flipped .flip-inner,
+.flip-card:focus .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-front, .flip-back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: 12px;
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: var(--shadow-card);
+}
+
+/* Front Card Styling */
+.card-color-1 { background: #e8eef5; color: #16263a; }
+.card-color-2 { background: #f5ebd9; color: #3d2814; }
+.card-color-3 { background: #e3ece7; color: #163329; }
+.card-color-4 { background: #ebe8f2; color: #261e38; }
+
+.pin-sticker {
+  position: absolute;
+  top: 10px;
+  font-size: 1.2rem;
+}
+
+.card-emoji {
+  font-size: 2.8rem;
+  margin-bottom: 12px;
+}
+
+.card-front-title {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 10px;
+}
+
+.tap-hint {
+  font-size: 0.75rem;
+  font-weight: 600;
+  opacity: 0.7;
+}
+
+/* Back Secret Card Styling */
+.flip-back {
+  background: #131b29;
+  color: #fff;
+  border: 1px solid rgba(255, 202, 40, 0.45);
+  transform: rotateY(180deg);
+}
+
+.card-badge {
+  background: var(--c-gold);
+  color: #161d29;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.card-back-text {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #dce6f4;
+  margin-bottom: 12px;
+}
+
+.card-tag {
+  font-family: var(--font-handwriting);
+  font-size: 1.2rem;
+  color: var(--c-gold-bright);
+}
+
+/* =========================================================
+   SECTION 5: THE HEARTFELT BROTHERHOOD LETTER
+   ========================================================= */
+.letter-parchment-wrapper {
+  max-width: 760px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.letter-top-clip {
+  position: absolute;
+  top: -16px;
+  left: 40px;
+  font-size: 2rem;
+  z-index: 5;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.parchment-sheet {
+  background: #fffdf9;
+  border-radius: 8px;
+  padding: 45px 38px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
+  color: #1f2937;
+  border: 1px solid #e5d5bf;
+  position: relative;
+  /* Lined Paper Effect */
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 31px,
+    #f1e6d6 31px,
+    #f1e6d6 32px
+  );
+  line-height: 32px;
+}
+
+.parchment-header {
+  margin-bottom: 24px;
+}
+
+.letter-date {
+  font-size: 0.85rem;
+  color: var(--c-ember-dark);
+  font-weight: 700;
+  display: block;
+}
+
+.letter-salutation {
+  font-family: var(--font-cursive);
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #162b49;
+}
+
+.parchment-body p {
+  font-size: 1.05rem;
+  margin-bottom: 20px;
+  color: #273142;
+}
+
+.letter-quote-callout {
+  background: #f5efe4;
+  border-left: 4px solid #162b49;
+  padding: 12px 20px;
+  border-radius: 0 8px 8px 0;
+  margin: 24px 0;
+  text-align: center;
+}
+
+.quote-content {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1.38rem;
+  font-weight: 600;
+  color: #162b49;
+}
+
+.core-truth-card {
+  background: #eef3fa;
+  border: 1px solid #c7d6ec;
+  border-radius: 8px;
+  padding: 18px 20px;
+  margin: 26px 0;
+  text-align: center;
+}
+
+.truth-line {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #162b49;
+  margin-bottom: 10px !important;
+}
+
+.truth-pills {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.truth-pill {
+  background: #162b49;
+  color: #ffe082;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 4px 14px;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.truth-sub-line {
+  margin-top: 12px !important;
+  margin-bottom: 0 !important;
+  font-style: italic;
+  color: #2e3e57 !important;
+  font-weight: 600;
+}
+
+.funny-note-callout {
+  background: rgba(255, 244, 224, 0.95);
+  border-left: 4px solid var(--c-ember);
+  padding: 14px 18px;
+  border-radius: 6px;
+  font-weight: 500;
+  margin: 18px 0;
+  color: #36251c !important;
+}
+
+.letter-closing-highlight {
+  font-size: 1.25rem !important;
+  font-weight: 700;
+  color: #162b49 !important;
+  margin-top: 14px;
+}
+
+.letter-signoff {
+  margin-top: 30px;
+  text-align: right;
+}
+
+.signoff-words {
+  display: block;
+  font-size: 0.95rem;
+  color: #4b5a70;
+  font-weight: 600;
+}
+
+.signoff-name {
+  font-family: var(--font-cursive);
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: #162b49;
+}
+
+/* =========================================================
+   SECTION 6: INTERACTIVE BIRTHDAY WISH & CANDLE
+   ========================================================= */
+.celebration-container {
+  text-align: center;
+  max-width: 640px;
+}
+
+.celebration-title {
+  font-family: var(--font-body);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.celebration-subtitle {
+  font-size: 1rem;
+  color: #cad8ec;
+  margin-bottom: 30px;
+}
+
+/* Interactive Cake Box */
+.cake-interactive-box {
+  background: rgba(11, 19, 32, 0.6);
+  border: 2px dashed rgba(255, 202, 40, 0.45);
+  border-radius: 16px;
+  padding: 30px 28px;
+  cursor: pointer;
+  display: inline-block;
+  margin: 0 auto 30px;
+  transition: all 0.3s ease;
+  user-select: none;
+}
+
+.cake-interactive-box:hover {
+  background: rgba(20, 34, 56, 0.75);
+  border-color: var(--c-gold);
+  transform: translateY(-4px);
+}
+
+/* CSS Illustrated Cake (Dark Chocolate & Gold Celebration Style) */
+.cake-illustration {
+  position: relative;
+  width: 160px;
+  height: 140px;
+  margin: 0 auto 16px;
+}
+
+/* Candle & Flickering Flame */
+.candle-stick {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 38px;
+  background: repeating-linear-gradient(45deg, #ffffff, #ffffff 6px, #f6c85f 6px, #f6c85f 12px);
+  border-radius: 3px;
+  z-index: 5;
+}
+
+.flame-glow {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 24px;
+  background: radial-gradient(ellipse at bottom, #fff 0%, #ffeb3b 40%, #ff5722 80%);
+  border-radius: 50% 50% 35% 35%;
+  box-shadow: 0 0 16px #ff9800, 0 0 28px #ff5722;
+  animation: flicker 0.15s infinite alternate ease-in-out;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.flame-glow.extinguished {
+  opacity: 0;
+  transform: translateX(-50%) scale(0.2);
+  animation: none;
+}
+
+@keyframes flicker {
+  0% { transform: translateX(-50%) rotate(-2deg) scale(0.95); }
+  100% { transform: translateX(-50%) rotate(2deg) scale(1.05); }
+}
+
+.cake-top-tier {
+  position: absolute;
+  top: 36px;
+  left: 20px;
+  right: 20px;
+  height: 45px;
+  background: #4e342e;
+  border-radius: 8px 8px 0 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.frosting-drips {
+  display: flex;
+  justify-content: space-around;
+}
+
+.frosting-drips span {
+  width: 16px;
+  height: 14px;
+  background: #f6c85f;
+  border-radius: 0 0 8px 8px;
+}
+
+.cake-bottom-tier {
+  position: absolute;
+  top: 80px;
+  left: 5px;
+  right: 5px;
+  height: 50px;
+  background: #36221e;
+  border-radius: 8px 8px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cake-accents {
+  font-size: 1.05rem;
+  letter-spacing: 3px;
+}
+
+.cake-plate {
+  position: absolute;
+  bottom: 0;
+  left: -8px;
+  right: -8px;
+  height: 12px;
+  background: #e5e7eb;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+.cake-prompt {
+  font-family: var(--font-handwriting);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--c-gold-bright);
+}
+
+/* Wish Reveal Card */
+.wish-reveal-box {
+  display: none;
+  background: var(--c-cream);
+  border-radius: 12px;
+  padding: 26px 20px;
+  color: var(--c-text-dark);
+  box-shadow: var(--shadow-card);
+  margin-bottom: 35px;
+  animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.85); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.wish-confetti-badge {
+  background: #162b49;
+  color: #ffe082;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 4px 14px;
+  border-radius: 999px;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+.wish-heading {
+  font-family: var(--font-cursive);
+  font-size: 2.1rem;
+  color: #162b49;
+  margin-bottom: 8px;
+}
+
+.wish-body {
+  font-size: 1.05rem;
+  color: #273142;
+}
+
+/* Back to top button */
+.back-to-top-btn {
+  background: rgba(255, 202, 40, 0.18);
+  border: 1.5px solid var(--c-gold);
+  color: var(--c-gold-bright);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 10px 24px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.back-to-top-btn:hover {
+  background: var(--c-gold);
+  color: #111d30;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(255, 202, 40, 0.4);
+}
+
+/* Scrapbook Footer */
+.scrapbook-footer {
+  text-align: center;
+  padding: 40px 20px 20px;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.55);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* =========================================================
+   LIGHTBOX MODAL
+   ========================================================= */
+.lightbox-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 11, 18, 0.92);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.lightbox-modal.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lightbox-close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  color: #fff;
+  font-size: 1.5rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+
+.lightbox-close-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.lightbox-content {
+  max-width: 720px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lightbox-img {
+  max-width: 100%;
+  max-height: 75vh;
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  border: 4px solid #ffffff;
+}
+
+.lightbox-video {
+  display: none;
+  max-width: 100%;
+  max-height: 82vh;
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.65);
+  border: 4px solid #ffffff;
+  background: #000000;
+}
+
+.lightbox-modal.is-video .lightbox-img {
+  display: none;
+}
+
+.lightbox-modal.is-video .lightbox-video {
+  display: block;
+}
+
+.lightbox-modal.no-caption .lightbox-caption {
+  display: none;
+}
+
+.lightbox-caption {
+  margin-top: 14px;
+  color: var(--c-gold-bright);
+  font-family: var(--font-handwriting);
+  font-size: 1.4rem;
+  text-align: center;
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN (Mobile Friendly)
+   ========================================================= */
+@media (max-width: 820px) {
+  .lock-wrapper {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .lock-polaroid {
+    max-width: 270px;
+    transform: rotate(-1.5deg);
+  }
+
+  .envelope-hero-layout,
+  .polaroid-story-row {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .spiral-book-container {
+    grid-template-columns: 1fr;
+  }
+
+  .page-left {
+    border-right: none;
+    border-bottom: 2px dashed #e6d5bf;
+  }
+
+  .spiral-binding {
+    display: none;
+  }
+
+  .parchment-sheet {
+    padding: 30px 20px;
+  }
+
+  .letter-salutation {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .lock-title {
+    font-size: 1.7rem;
+  }
+
+  .gift-keypad {
+    gap: 10px;
+    max-width: 260px;
+  }
+
+  .gift-box-visual {
+    width: 68px;
+    height: 64px;
+  }
+
+  .gift-digit {
+    font-size: 1.9rem;
+  }
+
+  .code-box {
+    width: 54px;
+    height: 62px;
+    font-size: 2.3rem;
+  }
+}
+
