@@ -1,5 +1,5 @@
 /* =========================================================
-   DHINESH BROTHERHOOD SCRAPBOOK - SECRET CODE & JOURNAL
+   DHINESH FRIENDSHIP SCRAPBOOK - SECRET CODE & JOURNAL
    Aesthetic: Midnight Navy & Burnished Gold Vintage Scrapbook
    100% Static Vanilla CSS - Zero Dependencies
    ========================================================= */
@@ -873,11 +873,10 @@ body {
   color: #162b49;
 }
 
-/* Polaroid & Story Row */
+/* Polaroid Row */
 .polaroid-story-row {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 40px;
+  display: flex;
+  justify-content: center;
   align-items: center;
 }
 
@@ -1459,7 +1458,7 @@ body {
 }
 
 /* =========================================================
-   SECTION 5: THE HEARTFELT BROTHERHOOD LETTER
+   SECTION 4: THE HEARTFELT LETTER
    ========================================================= */
 .letter-parchment-wrapper {
   max-width: 760px;

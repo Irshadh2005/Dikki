@@ -1,5 +1,5 @@
 /**
- * DHINESH BROTHERHOOD SCRAPBOOK - SCRIPT.JS
+ * DHINESH FRIENDSHIP SCRAPBOOK - SCRIPT.JS
  * Vanilla JavaScript • Zero Dependencies • 100% Static Ready
  * Features: Secret Code Keypad (Code: 33), Smooth Transitions,
  * Scrapbook Interactivity, Confetti, Particles & Ambient Lo-Fi Synth Audio
